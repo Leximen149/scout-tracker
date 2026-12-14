@@ -1,10 +1,11 @@
 {
-  "name": "scouts-app",
+  "name": "scout-tracker",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Scout Tracker for Alamein International University (AIU) Scouts",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "test": "node tests/run-tests.js"
   },
   "keywords": [],
   "author": "",
@@ -12,7 +13,12 @@
   "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^16.4.7",
     "express": "^5.3.0",
-    "sqlite3": "^6.0.1"
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.3"
   }
 }

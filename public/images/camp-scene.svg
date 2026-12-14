@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Scout campsite at night with tents, pine trees and a campfire">
+  <defs>
+    <radialGradient id="fireGlow" cx="50%" cy="60%" r="50%">
+      <stop offset="0%" stop-color="#ffb347" stop-opacity="0.75"/>
+      <stop offset="45%" stop-color="#ff6a2b" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ff6a2b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="doorGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd27a"/>
+      <stop offset="100%" stop-color="#ff9a3c"/>
+    </linearGradient>
+    <linearGradient id="tentRedFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0303a"/>
+      <stop offset="100%" stop-color="#a5161e"/>
+    </linearGradient>
+    <linearGradient id="tentSandFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2c58f"/>
+      <stop offset="100%" stop-color="#b8955a"/>
+    </linearGradient>
+    <symbol id="pine" viewBox="0 0 60 120">
+      <path d="M30 0 L50 38 H41 L57 68 H45 L60 100 H0 L15 68 H3 L19 38 H10 Z"/>
+      <rect x="26" y="98" width="8" height="22"/>
+    </symbol>
+    <style>
+      .flame { transform-box: fill-box; transform-origin: 50% 100%; }
+      .f1 { animation: flick 1.3s ease-in-out infinite alternate; }
+      .f2 { animation: flick 0.9s ease-in-out infinite alternate-reverse; }
+      .f3 { animation: flick 0.7s ease-in-out infinite alternate; }
+      .glow { animation: pulse 2.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+      .spark { animation: rise 3s linear infinite; opacity: 0; }
+      .s2 { animation-delay: 1s; } .s3 { animation-delay: 1.8s; } .s4 { animation-delay: 2.4s; }
+      .door { animation: doorpulse 3.5s ease-in-out infinite alternate; }
+      @keyframes flick { 0% { transform: scale(1, 1) skewX(0deg); } 50% { transform: scale(0.92, 1.12) skewX(3deg); } 100% { transform: scale(1.05, 0.9) skewX(-3deg); } }
+      @keyframes pulse { from { opacity: 0.7; transform: scale(0.95); } to { opacity: 1; transform: scale(1.06); } }
+      @keyframes rise { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(14px, -150px); } }
+      @keyframes doorpulse { from { opacity: 0.85; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .f1, .f2, .f3, .glow, .spark, .door { animation: none; } .spark { opacity: 0; } }
+    </style>
+  </defs>
+
+  <!-- Far mountains -->
+  <path d="M0 330 L140 250 L260 300 L420 190 L560 290 L700 230 L860 310 L1000 210 L1160 300 L1300 240 L1460 300 L1600 260 V520 H0 Z" fill="#1c3268"/>
+  <path d="M420 190 L455 214 L432 212 L410 228 L392 210 Z M1000 210 L1036 236 L1012 232 L992 246 L975 228 Z" fill="#d8e0f2" opacity="0.18"/>
+
+  <!-- Distant pines -->
+  <g fill="#15295a">
+    <use href="#pine" x="470" y="300" width="34" height="68"/>
+    <use href="#pine" x="500" y="310" width="28" height="56"/>
+    <use href="#pine" x="530" y="296" width="36" height="72"/>
+    <use href="#pine" x="1030" y="300" width="34" height="68"/>
+    <use href="#pine" x="1062" y="312" width="26" height="52"/>
+    <use href="#pine" x="1090" y="302" width="32" height="64"/>
+  </g>
+
+  <!-- Mid hills -->
+  <path d="M0 400 C200 350 350 380 520 360 C700 340 860 390 1040 370 C1220 350 1400 380 1600 355 V520 H0 Z" fill="#13264f"/>
+
+  <!-- Fire glow on the ground -->
+  <ellipse class="glow" cx="800" cy="478" rx="230" ry="90" fill="url(#fireGlow)"/>
+
+  <!-- Near pines -->
+  <g fill="#0b1a3a">
+    <use href="#pine" x="-20" y="250" width="90" height="180"/>
+    <use href="#pine" x="50" y="290" width="70" height="140"/>
+    <use href="#pine" x="105" y="270" width="80" height="160"/>
+    <use href="#pine" x="170" y="320" width="56" height="112"/>
+    <use href="#pine" x="1360" y="300" width="64" height="128"/>
+    <use href="#pine" x="1410" y="260" width="86" height="172"/>
+    <use href="#pine" x="1480" y="290" width="70" height="140"/>
+    <use href="#pine" x="1535" y="250" width="90" height="180"/>
+  </g>
+
+  <!-- Ground -->
+  <path d="M0 470 C300 455 500 480 800 472 C1100 465 1300 480 1600 468 V520 H0 Z" fill="#0a1633"/>
+
+  <!-- Big red tent (left) -->
+  <g transform="translate(360 476)">
+    <path d="M0 -135 L-160 8 M130 -142 L300 2" stroke="#3a4a78" stroke-width="2" fill="none"/>
+    <path d="M0 -135 L130 -142 L230 -8 L100 0 Z" fill="#7d1118"/>
+    <path d="M-100 0 L0 -135 L100 0 Z" fill="url(#tentRedFront)"/>
+    <path class="door" d="M-36 0 L0 -88 L36 0 Z" fill="url(#doorGlow)"/>
+    <path d="M0 -88 L36 0 L54 0 Z" fill="#c9252e"/>
+    <path d="M0 -135 L130 -142" stroke="#5c0c12" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="-160" cy="8" r="3" fill="#3a4a78"/>
+  </g>
+
+  <!-- Sand tent (right) -->
+  <g transform="translate(1130 474) scale(0.85)">
+    <path d="M0 -135 L-150 8 M130 -142 L290 2" stroke="#3a4a78" stroke-width="2" fill="none"/>
+    <path d="M0 -135 L130 -142 L230 -8 L100 0 Z" fill="#8d6f3e"/>
+    <path d="M-100 0 L0 -135 L100 0 Z" fill="url(#tentSandFront)"/>
+    <path d="M-34 0 L0 -84 L34 0 Z" fill="#3b2a14"/>
+    <path d="M0 -135 L130 -142" stroke="#5f4826" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small navy tent (far right) -->
+  <g transform="translate(1290 470) scale(0.55)">
+    <path d="M0 -135 L130 -142 L230 -8 L100 0 Z" fill="#0e2350"/>
+    <path d="M-100 0 L0 -135 L100 0 Z" fill="#1d3a7a"/>
+    <path class="door" d="M-34 0 L0 -84 L34 0 Z" fill="url(#doorGlow)" opacity="0.9"/>
+  </g>
+
+  <!-- Campfire -->
+  <g transform="translate(800 486)">
+    <ellipse cx="-44" cy="2" rx="14" ry="8" fill="#4a5677"/>
+    <ellipse cx="44" cy="2" rx="14" ry="8" fill="#4a5677"/>
+    <ellipse cx="-22" cy="8" rx="12" ry="7" fill="#5b6788"/>
+    <ellipse cx="22" cy="8" rx="12" ry="7" fill="#5b6788"/>
+    <rect x="-48" y="-10" width="96" height="14" rx="7" fill="#5b3a22" transform="rotate(-16)"/>
+    <rect x="-48" y="-10" width="96" height="14" rx="7" fill="#6e4529" transform="rotate(16)"/>
+    <path class="flame f1" d="M0 -4 C-36 -14 -34 -56 -10 -86 C-8 -62 6 -60 2 -110 C36 -74 40 -24 0 -4 Z" fill="#e8452c"/>
+    <path class="flame f2" d="M0 -6 C-24 -14 -22 -44 -4 -66 C-2 -48 10 -48 8 -80 C26 -54 26 -20 0 -6 Z" fill="#f7931e"/>
+    <path class="flame f3" d="M0 -8 C-12 -14 -12 -32 -2 -46 C0 -36 8 -34 6 -54 C16 -36 14 -16 0 -8 Z" fill="#ffd25a"/>
+    <circle class="spark" cx="-6" cy="-60" r="2.2" fill="#ffc067"/>
+    <circle class="spark s2" cx="8" cy="-70" r="1.8" fill="#ffd27a"/>
+    <circle class="spark s3" cx="-12" cy="-50" r="1.6" fill="#ffb347"/>
+    <circle class="spark s4" cx="4" cy="-56" r="2" fill="#ffc067"/>
+  </g>
+</svg>

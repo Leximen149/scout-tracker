@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1f4b">
+    <title>Welcome to the Crew | AIU Rovers Scout Tracker</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="camp-body">
+    <div class="camp-scene" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand-link">
+                <img src="/images/aiu-rovers-emblem.png" alt="AIU Rovers emblem" class="brand-logo">
+                <div class="brand-text">
+                    <span class="brand-title">AIU Rovers</span>
+                    <span class="brand-subtitle">Scout Tracker</span>
+                </div>
+            </a>
+            <nav class="header-nav" aria-label="Primary navigation">
+                <a href="/" class="nav-link">Join</a>
+                <a href="/login.html" class="nav-link">Admin Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-centered">
+        <section class="card card-accent text-center" aria-labelledby="confirm-heading">
+            <div class="confirm-icon" aria-hidden="true">&#10003;</div>
+            <p class="eyebrow">Registration confirmed</p>
+            <h1 id="confirm-heading" class="page-title">Welcome to the crew!</h1>
+            <p id="confirm-message" class="page-subtitle">
+                Thank you for registering with the Alamein International University Rovers.
+            </p>
+
+            <ol class="next-steps">
+                <li><span class="step-num">1</span><span>Join the WhatsApp group so you don't miss camp announcements.</span></li>
+                <li><span class="step-num">2</span><span>A crew leader will review your registration and assign your rank.</span></li>
+                <li><span class="step-num">3</span><span>Pack your bag. See you at the next campfire!</span></li>
+            </ol>
+
+            <div class="confirm-actions">
+                <a id="whatsapp-join-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-lg btn-full hidden">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+                    Join the WhatsApp group
+                </a>
+                <a href="/" class="btn btn-secondary btn-full">Back to registration form</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/confirmation.js"></script>
+</body>
+</html>
