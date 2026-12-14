@@ -1,0 +1,1 @@
+ALTER TABLE scouts DROP COLUMN IF EXISTS national_id;

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scouts Management | AIU Rovers Scout Tracker</title>
+    <meta name="theme-color" content="#0b1f4b">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="admin-body">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/admin.html" class="brand-link">
+                <img src="/images/aiu-rovers-emblem.png" alt="AIU Rovers emblem" class="brand-logo">
+                <div class="brand-text">
+                    <span class="brand-title">AIU Rovers</span>
+                    <span class="brand-subtitle">Scout Tracker · Admin</span>
+                </div>
+            </a>
+
+            <nav class="header-nav" aria-label="Admin navigation">
+                <a href="/admin.html" class="nav-link active" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20 12 4l8.5 16Z"/><path d="M9 20l3-6 3 6"/></svg>Scouts</a>
+                <a href="/admin/ranks" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9Z"/></svg>Ranks</a>
+                <a href="/admin/admins" class="nav-link"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Admins</a>
+            </nav>
+
+            <div class="header-user">
+                <span id="admin-user-label" class="user-pill"></span>
+                <button type="button" id="change-password-btn" class="btn btn-secondary btn-sm">Change Password</button>
+                <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Log Out</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="camp-hero">
+        <div class="hero-inner">
+            <div class="page-header">
+                <div>
+                    <p class="eyebrow">Camp roster</p>
+                    <h1 class="page-title">Scouts</h1>
+                    <p class="page-subtitle">Search, edit, assign ranks, export CSV, and invite scouts to WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-admin">
+        <section class="stat-grid" aria-label="Scout statistics">
+            <div class="stat-card">
+                <span class="stat-icon stat-icon-navy" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <div><span id="stat-total" class="stat-value">–</span><span class="stat-label">Registered scouts</span></div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon-green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+                </span>
+                <div><span id="stat-invited" class="stat-value">–</span><span class="stat-label">In WhatsApp group</span></div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon-ember" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.3 3 2.5 3.5C11 8 11.5 5 12 2Z"/></svg>
+                </span>
+                <div><span id="stat-new" class="stat-value">–</span><span class="stat-label">Joined this week</span></div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon stat-icon-red" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9Z"/></svg>
+                </span>
+                <div><span id="stat-ranks" class="stat-value">–</span><span class="stat-label">Ranks</span></div>
+            </div>
+        </section>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <label for="search-input" class="sr-only">Search scouts</label>
+                <input type="search" id="search-input" class="form-input" placeholder="Search by name, college ID, email, phone, rank, or status...">
+                <button type="button" id="clear-search-btn" class="btn btn-secondary">Clear</button>
+            </div>
+            <div class="toolbar-actions">
+                <button type="button" id="export-csv-btn" class="btn btn-secondary">Export CSV</button>
+            </div>
+        </div>
+
+        <div id="bulk-bar" class="bulk-bar hidden" aria-live="polite">
+            <span id="bulk-count" class="bulk-count">0 selected</span>
+            <div class="bulk-actions">
+                <button type="button" id="invite-wa-btn" class="btn btn-whatsapp btn-sm">Invite to WhatsApp</button>
+                <button type="button" id="copy-numbers-btn" class="btn btn-secondary btn-sm">Copy numbers</button>
+                <button type="button" id="clear-selection-btn" class="btn btn-secondary btn-sm">Clear selection</button>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="checkbox-cell">
+                                <input type="checkbox" id="select-all-checkbox" class="checkbox-input" aria-label="Select all scouts">
+                            </th>
+                            <th>Full Name</th>
+                            <th>College Email</th>
+                            <th>Phone Number</th>
+                            <th>College ID</th>
+                            <th>Rank</th>
+                            <th>WhatsApp Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scouts-tbody">
+                        <tr>
+                            <td colspan="8" class="empty-state">Loading scouts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit / Detail Modal -->
+    <div id="edit-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="edit-modal-title" class="modal-title">Scout Details &amp; Edit</h2>
+                <button type="button" id="edit-modal-close" class="modal-close" aria-label="Close dialog">&times;</button>
+            </div>
+
+            <div id="edit-modal-error" class="alert alert-error hidden" role="alert"></div>
+
+            <form id="edit-scout-form" class="form-stack" novalidate>
+                <input type="hidden" id="edit-id">
+
+                <div class="form-group">
+                    <label for="edit-full-name" class="form-label">Full Name</label>
+                    <input type="text" id="edit-full-name" class="form-input" required maxlength="120">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-college-id" class="form-label">College ID</label>
+                    <input type="text" id="edit-college-id" class="form-input" required maxlength="40">
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-college-email" class="form-label">College Email</label>
+                    <input type="email" id="edit-college-email" class="form-input" required maxlength="254">
+                </div>
+
+                <div class="form-grid form-grid-2">
+                    <div class="form-group">
+                        <label for="edit-phone-number" class="form-label">Phone Number</label>
+                        <input type="tel" id="edit-phone-number" class="form-input" dir="ltr" required maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-rank-id" class="form-label">Rank</label>
+                        <select id="edit-rank-id" class="form-select" required></select>
+                    </div>
+                </div>
+
+                <div class="form-grid form-grid-2">
+                    <div class="form-group">
+                        <label for="edit-whatsapp-status" class="form-label">WhatsApp Status</label>
+                        <select id="edit-whatsapp-status" class="form-select" required>
+                            <option value="not_invited">Not Invited</option>
+                            <option value="invited">Invited</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-created-at" class="form-label">Registered At</label>
+                        <input type="text" id="edit-created-at" class="form-input" readonly>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="edit-cancel-btn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="edit-save-btn" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- WhatsApp Invite Links Modal -->
+    <div id="wa-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="wa-modal-title" class="modal-title">WhatsApp Invite Links</h2>
+                <button type="button" id="wa-modal-close" class="modal-close" aria-label="Close dialog">&times;</button>
+            </div>
+            <p id="wa-modal-subtitle" class="page-subtitle"></p>
+            <div id="wa-missing-url-warning" class="alert alert-warning hidden">
+                WHATSAPP_GROUP_INVITE_URL is not configured yet. The invite message will not include a group link.
+            </div>
+            <div id="wa-links-list" class="wa-links-list"></div>
+            <div class="modal-footer">
+                <button type="button" id="wa-modal-done" class="btn btn-primary">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">AIU Rovers · Scout Tracker <span lang="ar" dir="rtl">جوالة جامعة العلمين الدولية</span></footer>
+
+    <script src="/js/admin-common.js"></script>
+    <script src="/js/admin-scouts.js"></script>
+</body>
+</html>
