@@ -5,6 +5,7 @@ const config = require('../config');
 const adminsRepository = require('../repositories/adminsRepository');
 const { requireAdmin } = require('../middleware/auth');
 const { validateEmail, cleanString } = require('../utils/validators');
+const { getWhatsappInviteUrl } = require('../services/whatsappLink');
 
 const router = express.Router();
 
@@ -77,7 +78,8 @@ router.post('/logout', (req, res) => {
     });
 });
 
-router.get('/me', requireAdmin, (req, res) => {
+router.get('/me', requireAdmin, async (req, res) => {
+    const whatsappGroupInviteUrl = await getWhatsappInviteUrl().catch(() => config.whatsappGroupInviteUrl);
     res.json({
         admin: {
             id: req.admin.id,
@@ -85,7 +87,7 @@ router.get('/me', requireAdmin, (req, res) => {
             email: req.admin.email,
             must_change_password: req.admin.must_change_password,
         },
-        whatsappGroupInviteUrl: config.whatsappGroupInviteUrl || '',
+        whatsappGroupInviteUrl: whatsappGroupInviteUrl || '',
     });
 });
 
