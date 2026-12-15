@@ -88,6 +88,26 @@ The app runs on Vercel as a serverless function (`api/index.js`), with the files
 
 Note: the login/signup rate limits are kept in memory per serverless instance, so on Vercel they are best-effort.
 
+### Changing the WhatsApp group link
+
+The link shown after registration (and used in admin invites) comes from the `WHATSAPP_GROUP_INVITE_URL` environment variable.
+
+1. In Vercel, open the project → **Settings → Environment Variables**.
+2. Find `WHATSAPP_GROUP_INVITE_URL`, click **⋯ → Edit**, paste the new link (e.g. `https://chat.whatsapp.com/...`) and **Save**.
+3. Go to **Deployments**, open the **⋯** menu on the latest deployment and choose **Redeploy**. Environment changes only take effect after a redeploy.
+
+Locally, change the same line in `.env` and restart `npm start`.
+
+### Registration QR code
+
+`public/images/register-qr.png` / `.svg` open the registration form, and `/join-qr.html` is a printable "Scan to join" poster. If the site's address changes, regenerate them:
+
+```powershell
+npm run qr -- https://your-new-address.vercel.app/
+```
+
+(PNG export also needs `npm i -D sharp`; the SVG is always produced and is best for printing.)
+
 ## Step-by-Step Render Deployment
 
 1. Push this repository to a GitHub/GitLab repository (`.env` is in `.gitignore` and must never be committed).
