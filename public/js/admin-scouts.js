@@ -354,8 +354,8 @@
         const digits = scout.phone_number.replace(/[^\d]/g, '');
         const firstName = scout.full_name.split(/\s+/)[0] || scout.full_name;
         const message = whatsappGroupInviteUrl
-            ? `Hello ${firstName}, welcome to AIU Scouts! Please join our official WhatsApp group here: ${whatsappGroupInviteUrl}`
-            : `Hello ${firstName}, welcome to AIU Scouts!`;
+            ? `Hello ${firstName}, welcome to AIU Rovers! Please join our official WhatsApp group here: ${whatsappGroupInviteUrl}`
+            : `Hello ${firstName}, welcome to AIU Rovers!`;
         return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
     }
 

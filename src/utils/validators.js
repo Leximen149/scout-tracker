@@ -100,6 +100,33 @@ function normalizePhoneNumber(value) {
     };
 }
 
+const WHATSAPP_HOSTS = new Set(['chat.whatsapp.com', 'wa.me', 'whatsapp.com', 'www.whatsapp.com']);
+
+// Empty means "no group link". Otherwise only https links to WhatsApp are
+// accepted, since the value is placed in a link that every new scout taps.
+function validateWhatsappUrl(value) {
+    const cleaned = cleanString(value);
+    if (!cleaned) {
+        return { valid: true, value: '' };
+    }
+    if (cleaned.length > 300 || /\s/.test(cleaned)) {
+        return { valid: false, error: 'Please paste a single WhatsApp link without spaces.' };
+    }
+    let parsed;
+    try {
+        parsed = new URL(cleaned);
+    } catch (_err) {
+        return { valid: false, error: 'That does not look like a link. It should start with https://chat.whatsapp.com/' };
+    }
+    if (parsed.protocol !== 'https:' || !WHATSAPP_HOSTS.has(parsed.hostname.toLowerCase())) {
+        return { valid: false, error: 'Only WhatsApp links are allowed (e.g. https://chat.whatsapp.com/...).' };
+    }
+    if (parsed.hostname.toLowerCase() === 'chat.whatsapp.com' && parsed.pathname.length < 6) {
+        return { valid: false, error: 'This WhatsApp link is missing the group invite code.' };
+    }
+    return { valid: true, value: parsed.toString() };
+}
+
 function escapeCsvCell(value) {
     let str = value === null || value === undefined ? '' : String(value);
     if (/^[=@\t\r]/.test(str) || (/^[+-]/.test(str) && !/^\+\d+$/.test(str))) {
@@ -115,5 +142,6 @@ module.exports = {
     validateCollegeEmail,
     validateEmail,
     normalizePhoneNumber,
+    validateWhatsappUrl,
     escapeCsvCell,
 };

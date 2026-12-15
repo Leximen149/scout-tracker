@@ -12,6 +12,7 @@ const adminAuthRoutes = require('./routes/adminAuthRoutes');
 const adminScoutsRoutes = require('./routes/adminScoutsRoutes');
 const adminRanksRoutes = require('./routes/adminRanksRoutes');
 const adminAdminsRoutes = require('./routes/adminAdminsRoutes');
+const adminSettingsRoutes = require('./routes/adminSettingsRoutes');
 
 const PgSession = connectPgSimple(session);
 
@@ -91,6 +92,10 @@ function createApp(options = {}) {
         res.sendFile(path.join(publicDir, 'admins.html'));
     });
 
+    app.get(['/admin/settings', '/settings.html'], requireAdminPage, (req, res) => {
+        res.sendFile(path.join(publicDir, 'settings.html'));
+    });
+
     app.use(express.static(publicDir, { index: false }));
 
     // API routes
@@ -99,6 +104,7 @@ function createApp(options = {}) {
     app.use('/api/admin/scouts', adminScoutsRoutes);
     app.use('/api/admin/ranks', adminRanksRoutes);
     app.use('/api/admin/admins', adminAdminsRoutes);
+    app.use('/api/admin/settings', adminSettingsRoutes);
 
     app.use('/api', (req, res) => {
         res.status(404).json({ error: 'API endpoint not found.' });

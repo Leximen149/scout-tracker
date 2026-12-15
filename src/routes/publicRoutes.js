@@ -11,6 +11,7 @@ const {
     normalizePhoneNumber,
 } = require('../utils/validators');
 const { signConfirmationToken, verifyConfirmationToken } = require('../utils/tokens');
+const { getWhatsappInviteUrl } = require('../services/whatsappLink');
 
 const router = express.Router();
 
@@ -75,10 +76,14 @@ router.post('/signup', signupLimiter, async (req, res) => {
             rank_id: defaultRank.id,
         });
 
+        // The scout is already saved; a settings lookup failure must not turn
+        // a successful registration into an error.
+        const whatsappGroupInviteUrl = await getWhatsappInviteUrl().catch(() => config.whatsappGroupInviteUrl);
+
         return res.status(201).json({
             id: scout.id,
             fullName: scout.full_name,
-            whatsappGroupInviteUrl: config.whatsappGroupInviteUrl || null,
+            whatsappGroupInviteUrl: whatsappGroupInviteUrl || null,
             confirmationToken: signConfirmationToken(scout.id),
         });
     } catch (err) {

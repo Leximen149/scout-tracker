@@ -7,6 +7,7 @@ const {
     validateCollegeEmail,
     normalizePhoneNumber,
     escapeCsvCell,
+    validateWhatsappUrl,
 } = require('../src/utils/validators');
 const {
     signConfirmationToken,
@@ -43,6 +44,18 @@ function runUnitTests() {
     assert.strictEqual(escapeCsvCell('+201012345678'), '"+201012345678"');
     assert.strictEqual(escapeCsvCell('=CMD()'), '"\'=CMD()"');
     assert.strictEqual(escapeCsvCell('Name, "Test"'), '"Name, ""Test"""');
+
+    // WhatsApp group link (admin setting)
+    assert.strictEqual(validateWhatsappUrl('').value, '');
+    assert.strictEqual(validateWhatsappUrl('  https://chat.whatsapp.com/AbCdEf123456  ').value, 'https://chat.whatsapp.com/AbCdEf123456');
+    assert.strictEqual(validateWhatsappUrl('https://wa.me/201012345678').valid, true);
+    assert.strictEqual(validateWhatsappUrl('javascript:alert(1)').valid, false);
+    assert.strictEqual(validateWhatsappUrl('http://chat.whatsapp.com/AbCdEf123456').valid, false);
+    assert.strictEqual(validateWhatsappUrl('https://chat.whatsapp.com.evil.example/AbCdEf').valid, false);
+    assert.strictEqual(validateWhatsappUrl('https://evil.example/chat.whatsapp.com').valid, false);
+    assert.strictEqual(validateWhatsappUrl('https://chat.whatsapp.com/').valid, false);
+    assert.strictEqual(validateWhatsappUrl('chat.whatsapp.com/AbCdEf123456').valid, false);
+    assert.strictEqual(validateWhatsappUrl('https://chat.whatsapp.com/a b').valid, false);
 
     // Signed confirmation tokens
     const tok = signConfirmationToken(42);

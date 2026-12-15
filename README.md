@@ -13,6 +13,7 @@ The interface uses a campsite theme built around the AIU Rovers emblem: a night-
   - **Scouts**: Full-field live search, view/edit modal, inline or modal rank assignment, in-page delete confirmation, CSV export, multi-select WhatsApp `wa.me` invites (marking status as `invited`), and one-click phone number copying.
   - **Ranks**: Add, rename, reorder, and delete ranks (blocks deleting ranks currently assigned to scouts).
   - **Admins**: Add admins with a one-time temporary password (forced change on first login); prevents deleting yourself or the last admin.
+  - **Settings**: Change the WhatsApp group link instantly (stored in the database).
 - **Automatic Database Migrations**: SQL files in `migrations/` run automatically in transactions on server startup.
 
 ---
@@ -90,13 +91,13 @@ Note: the login/signup rate limits are kept in memory per serverless instance, s
 
 ### Changing the WhatsApp group link
 
-The link shown after registration (and used in admin invites) comes from the `WHATSAPP_GROUP_INVITE_URL` environment variable.
+Any admin can change it from the portal, with no redeploy needed:
 
-1. In Vercel, open the project → **Settings → Environment Variables**.
-2. Find `WHATSAPP_GROUP_INVITE_URL`, click **⋯ → Edit**, paste the new link (e.g. `https://chat.whatsapp.com/...`) and **Save**.
-3. Go to **Deployments**, open the **⋯** menu on the latest deployment and choose **Redeploy**. Environment changes only take effect after a redeploy.
+1. Log in and open **Settings** (top navigation).
+2. In WhatsApp, open the group → group name → **Invite via link** → **Copy link**.
+3. Paste it into **Group invite link** and click **Save link**. New scouts see it immediately, and it is used in the invite messages on the Scouts page.
 
-Locally, change the same line in `.env` and restart `npm start`.
+**Remove link** hides the "Join the WhatsApp group" button. **Use server default** goes back to the `WHATSAPP_GROUP_INVITE_URL` environment variable, which is only used until an admin saves a link. Only `https://` WhatsApp links (`chat.whatsapp.com`, `wa.me`) are accepted.
 
 ### Registration QR code
 
