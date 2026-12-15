@@ -724,7 +724,8 @@ a:hover {
 .form-select {
     width: 100%;
     padding: 0.7rem 0.85rem;
-    font-size: 0.96rem;
+    /* 16px minimum: iOS Safari zooms the page into any smaller input on focus */
+    font-size: 1rem;
     font-family: inherit;
     color: var(--color-text);
     background-color: #fff;
@@ -1244,6 +1245,12 @@ a:hover {
     font-size: 0.85rem;
 }
 
+@media (max-width: 720px) {
+    .inline-rank-select {
+        font-size: 1rem;
+    }
+}
+
 .checkbox-cell {
     width: 44px;
     text-align: center !important;
@@ -1469,6 +1476,12 @@ a:hover {
 
     .user-pill {
         display: none;
+    }
+
+    /* Comfortable thumb targets on phones */
+    .btn-sm {
+        min-height: 38px;
+        padding-inline: 0.85rem;
     }
 
     .camp-body::before {

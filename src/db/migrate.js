@@ -41,6 +41,18 @@ async function runMigrations() {
 
             await client.query('BEGIN');
             try {
+                // Serverless platforms may cold-start several instances at once.
+                // A transaction-level advisory lock (also safe behind Neon's
+                // connection pooler) makes them apply each migration only once.
+                await client.query('SELECT pg_advisory_xact_lock(724519)');
+                const { rowCount } = await client.query(
+                    'SELECT 1 FROM schema_migrations WHERE filename = $1',
+                    [file]
+                );
+                if (rowCount > 0) {
+                    await client.query('COMMIT');
+                    continue;
+                }
                 await client.query(sql);
                 await client.query(
                     'INSERT INTO schema_migrations (filename) VALUES ($1)',

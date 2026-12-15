@@ -18,7 +18,8 @@ function createPool() {
 
     const poolConfig = {
         connectionString: normalizeConnectionString(config.databaseUrl),
-        max: 10,
+        // Serverless instances (Vercel) each get their own pool, so keep them small.
+        max: Number(process.env.DATABASE_POOL_MAX) || (process.env.VERCEL ? 3 : 10),
         idleTimeoutMillis: 30_000,
         // Neon computes can scale to zero; the first connection after a cold start
         // may take a few seconds.

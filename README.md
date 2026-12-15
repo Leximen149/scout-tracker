@@ -73,6 +73,21 @@ Open `http://localhost:3000` for the signup page and `http://localhost:3000/logi
 
 ---
 
+## Deploying to Vercel (recommended, always on)
+
+The app runs on Vercel as a serverless function (`api/index.js`), with the files in `public/` served from Vercel's CDN and the database on Neon. Every push to GitHub redeploys automatically.
+
+1. Sign in at [vercel.com](https://vercel.com) with your GitHub account.
+2. **Add New → Project**, import the `scout-tracker` repository. Leave the framework preset as **Other**; `vercel.json` configures everything else.
+3. Under **Environment Variables** add:
+   - `DATABASE_URL`: the Neon **pooled** connection string (host contains `-pooler`), best for serverless.
+   - `SESSION_SECRET`: a long random string.
+   - `NODE_ENV` = `production`, `ALLOWED_EMAIL_DOMAIN` = `aiu.edu.eg`, plus `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_FULL_NAME` and optionally `WHATSAPP_GROUP_INVITE_URL`.
+4. Click **Deploy**. Migrations run automatically on the first request.
+5. Production deploys come from the branch set in **Settings → Git → Production Branch** (default `main`).
+
+Note: the login/signup rate limits are kept in memory per serverless instance, so on Vercel they are best-effort.
+
 ## Step-by-Step Render Deployment
 
 1. Push this repository to a GitHub/GitLab repository (`.env` is in `.gitignore` and must never be committed).
